@@ -78,7 +78,8 @@ def filter_mock_transports(
                 and transport.to_station.location_id == params.to_location_id
             )
             or (
-                params.from_code is not None and params.to_code is not None
+                params.from_code is not None
+                and params.to_code is not None
                 and transport.from_station.code == params.from_code.upper()
                 and transport.to_station.code == params.to_code.upper()
             )
