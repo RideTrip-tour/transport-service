@@ -29,6 +29,8 @@ fastapi==0.162.0
     # via
     #   -r requirements.in
     #   internal-middleware
+greenlet==3.5.6
+    # via sqlalchemy
 h11==0.16.0
     # via
     #   httpcore
@@ -71,7 +73,7 @@ python-dotenv==1.2.4
     #   uvicorn
 pyyaml==6.0.3
     # via uvicorn
-sqlalchemy==2.1.6
+sqlalchemy[asyncio]==2.1.6
     # via
     #   -r requirements.in
     #   alembic
