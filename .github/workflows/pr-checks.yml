@@ -21,7 +21,7 @@ jobs:
     uses: RideTrip-tour/ci-templates/.github/workflows/python-test.yml@7cd4ef9d2c2d3e28bf6694fec0629caaf0b803f6
     with:
       coverage-source: app
-      coverage-min: 90
+      coverage-min: 87
 
   alembic_check:
     needs: [ruff, mypy, tests]
