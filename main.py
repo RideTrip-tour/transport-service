@@ -8,6 +8,9 @@ from internal_middleware import (
 )
 
 from app.clients.client import GatewayClient
+from app.fakers.settlement import generate_mock_settlements
+from app.fakers.station import generate_mock_stations
+from app.fakers.transport import generate_mock_transports
 from app.routes.admin_routes import router as admin_router
 from app.routes.references_routes import router as references_router
 from app.routes.transport_routes import router as transport_router
@@ -23,6 +26,9 @@ logger = logging.getLogger(__name__)
 @asynccontextmanager
 async def lifespan(app: FastAPI):
     logger.info("transport-service is starting up...")
+    app.state.mock_settlements = generate_mock_settlements()
+    app.state.mock_stations = generate_mock_stations(app.state.mock_settlements)
+    app.state.mock_transports = generate_mock_transports(app.state.mock_stations)
     yield
     await GatewayClient().close()
     logger.info("transport-service is shutting down...")
