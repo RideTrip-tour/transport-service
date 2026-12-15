@@ -2,6 +2,7 @@ import logging
 
 from fastapi import APIRouter, HTTPException, status
 
+from app.dependencies.transports import TransportServiceDep
 from app.routes.query_params import (
     NearestSettlementQuery,
     NearestStationsQuery,
@@ -9,7 +10,6 @@ from app.routes.query_params import (
     TransportSearchQuery,
     TransportUid,
 )
-from app.dependencies.transports import TransportServiceDep
 
 logger = logging.getLogger(__name__)
 

@@ -3,12 +3,11 @@ from typing import Annotated
 
 from fastapi import Depends
 
+from app.clients.client import GatewayClient
 from app.fakers.settlement import generate_mock_settlements
 from app.fakers.station import generate_mock_stations
 from app.fakers.transport import generate_mock_transports
-
 from app.services.transport_service import TransportService
-from app.clients.client import GatewayClient
 
 
 def get_gateway_client() -> GatewayClient:

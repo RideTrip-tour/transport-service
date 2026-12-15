@@ -10,7 +10,6 @@ from app.schemas.transport import (
     TransportSearchParams,
 )
 
-
 TransportSearchQuery = Annotated[TransportSearchParams, Query()]
 ThreadQuery = Annotated[ThreadParams, Query()]
 NearestStationsQuery = Annotated[NearestStationsParams, Query()]
