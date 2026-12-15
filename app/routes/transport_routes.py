@@ -1,23 +1,15 @@
 import logging
-from typing import Annotated
 
-from fastapi import APIRouter, HTTPException, Path, Query, status
+from fastapi import APIRouter, HTTPException, status
 
-from app.fakers.dependencies import (
-    MockSettlements,
-    MockStations,
-    MockTransports,
+from app.routes.query_params import (
+    NearestSettlementQuery,
+    NearestStationsQuery,
+    ThreadQuery,
+    TransportSearchQuery,
+    TransportUid,
 )
-from app.fakers.settlement import get_mock_nearest_settlement
-from app.fakers.station import filter_mock_nearest_stations
-from app.fakers.transport import filter_mock_transports, get_mock_transport
-from app.schemas.constants import MIN_LEN_UID
-from app.schemas.transport import (
-    NearestSettlementParams,
-    NearestStationsParams,
-    ThreadParams,
-    TransportSearchParams,
-)
+from app.dependencies.transports import TransportServiceDep
 
 logger = logging.getLogger(__name__)
 
@@ -34,7 +26,8 @@ def raise_not_found():
 
 @router.get("/search")
 async def search_transport(
-    transports: MockTransports, params: Annotated[TransportSearchParams, Query()]
+    service: TransportServiceDep,
+    params: TransportSearchQuery,
 ):
     """Поиск доступных вариантов транспорта по маршруту и дате.
 
@@ -47,7 +40,7 @@ async def search_transport(
     Возвращает список подходящих мок-вариантов транспорта. Если результат не
     найден, возвращается пустой список.
     """
-    return filter_mock_transports(transports, params)
+    return service.search(params)
 
 
 # DEPRECATED: Удалена из документации. Спринт 09-14.12.2026
@@ -60,9 +53,9 @@ async def search_transport(
 
 @router.get("/thread/{uid}")
 async def get_thread(
-    transports: MockTransports,
-    uid: Annotated[str, Path(min_length=MIN_LEN_UID)],
-    params: Annotated[ThreadParams, Query()],
+    uid: TransportUid,
+    service: TransportServiceDep,
+    params: ThreadQuery,
 ):
     """Получение подробной информации о рейсе или маршруте по `uid`.
 
@@ -72,13 +65,13 @@ async def get_thread(
     При совпадении возвращает найденный вариант транспорта. Если рейс не
     найден, возвращает ответ `404` с сообщением «Значение не найдено».
     """
-    return get_mock_transport(transports, uid, params) or raise_not_found()
+    return service.get_thread(uid, params) or raise_not_found()
 
 
 @router.get("/nearest-stations")
 async def get_nearest_stations(
-    stations: MockStations,
-    params: Annotated[NearestStationsParams, Query()],
+    service: TransportServiceDep,
+    params: NearestStationsQuery,
 ):
     """Поиск ближайших транспортных станций по координатам.
 
@@ -88,13 +81,13 @@ async def get_nearest_stations(
 
     Возвращает список ближайших мок-станций внутри указанного радиуса.
     """
-    return filter_mock_nearest_stations(stations, params)
+    return service.get_nearest_stations(params)
 
 
 @router.get("/nearest-settlement")
 async def get_nearest_settlement(
-    settlements: MockSettlements,
-    params: Annotated[NearestSettlementParams, Query()],
+    service: TransportServiceDep,
+    params: NearestSettlementQuery,
 ):
     """Поиск ближайшего населенного пункта по координатам.
 
@@ -105,7 +98,7 @@ async def get_nearest_settlement(
     Если подходящий пункт не найден, возвращает ответ `404` с сообщением
     «Значение не найдено».
     """
-    return get_mock_nearest_settlement(settlements, params) or raise_not_found()
+    return service.get_nearest_settlement(params) or raise_not_found()
 
 
 # DEPRECATED: Удалена из документации. Спринт 09-14.12.2026
@@ -138,3 +131,14 @@ async def get_copyright():
     Возвращает пустой объект `{}`, поскольку структура пока не описана в документаци.
     """
     return {}
+
+
+@router.get("/all")
+async def get_all_transports(
+    service: TransportServiceDep,
+):
+    """Получение всех сгенерированных моковых транспортов.
+
+    Временный endpoint для отладки.
+    """
+    return service.get_all()
