@@ -1,6 +1,6 @@
 from dataclasses import dataclass
 
-from app.fakers.faker import faker
+from app.fakers.fakers import faker
 from app.fakers.utils import get_nearest_objects
 from app.schemas.transport import NearestSettlementParams
 
@@ -13,19 +13,36 @@ class MockSettlement:
     longitude: float
 
 
+def generate_random_location() -> tuple[str, str, str]:
+    for _ in range(10):
+        location = faker.local_latlng(
+            country_code="RU",
+            coords_only=False,
+        )
+        if location is not None:
+            latitude, longitude, city, *_ = location
+            return latitude, longitude, city
+    raise ValueError("Failed to generate random settlement after 10 attempts")
+
+
 def generate_mock_settlements(
     count: int = 30,
 ) -> list[MockSettlement]:
+    settlements = []
 
-    return [
-        MockSettlement(
-            id=settlement_id,
-            title=faker.unique.city(),
-            latitude=float(faker.latitude()),
-            longitude=float(faker.longitude()),
+    for settlement_id in range(1, count + 1):
+        latitude, longitude, city, *_ = generate_random_location()
+
+        settlements.append(
+            MockSettlement(
+                id=settlement_id,
+                title=city,
+                latitude=float(latitude),
+                longitude=float(longitude),
+            )
         )
-        for settlement_id in range(1, count + 1)
-    ]
+
+    return settlements
 
 
 def get_mock_nearest_settlement(

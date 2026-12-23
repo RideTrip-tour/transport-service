@@ -20,7 +20,7 @@ from app.schemas.transport import (
 )
 
 
-class TransportService:
+class FakeTransportService:
     def __init__(
         self,
         transports: list[MockTransport],
@@ -57,3 +57,9 @@ class TransportService:
 
     def get_all(self) -> list[MockTransport]:
         return self.transports
+
+    def get_all_stations(self):
+        return self.stations
+
+    def get_all_settlements(self):
+        return self.settlements

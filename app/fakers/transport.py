@@ -1,7 +1,7 @@
 from dataclasses import dataclass
 from datetime import date, datetime, time, timedelta
 
-from app.fakers.faker import faker
+from app.fakers.fakers import faker
 from app.fakers.station import MockStation
 from app.schemas.transport import (
     TransportSearchParams,

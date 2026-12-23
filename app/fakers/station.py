@@ -1,6 +1,6 @@
 from dataclasses import dataclass
 
-from app.fakers.faker import faker
+from app.fakers.fakers import faker
 from app.fakers.settlement import MockSettlement
 from app.fakers.utils import get_nearest_objects
 from app.schemas.transport import NearestStationsParams
@@ -21,7 +21,6 @@ class MockStation:
 def generate_mock_stations(
     settlements: list[MockSettlement],
 ) -> list[MockStation]:
-
     return [
         MockStation(
             id=station_id,
@@ -32,8 +31,14 @@ def generate_mock_stations(
             latitude=settlement.latitude,
             longitude=settlement.longitude,
         )
-        for station_id, settlement in enumerate(settlements, start=1)
-        for transport_type in TransportType
+        for station_id, (settlement, transport_type) in enumerate(
+            (
+                (settlement, transport_type)
+                for settlement in settlements
+                for transport_type in TransportType
+            ),
+            start=1,
+        )
     ]
 
 

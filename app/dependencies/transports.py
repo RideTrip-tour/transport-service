@@ -7,7 +7,7 @@ from app.clients.client import GatewayClient
 from app.fakers.settlement import generate_mock_settlements
 from app.fakers.station import generate_mock_stations
 from app.fakers.transport import generate_mock_transports
-from app.services.transport_service import TransportService
+from app.services.transport_service import FakeTransportService
 
 
 def get_gateway_client() -> GatewayClient:
@@ -15,10 +15,10 @@ def get_gateway_client() -> GatewayClient:
 
 
 @lru_cache
-def get_transport_service() -> TransportService:
+def get_transport_service() -> FakeTransportService:
     settlements = generate_mock_settlements()
     stations = generate_mock_stations(settlements)
-    return TransportService(
+    return FakeTransportService(
         transports=generate_mock_transports(stations),
         stations=stations,
         settlements=settlements,
@@ -26,6 +26,6 @@ def get_transport_service() -> TransportService:
 
 
 TransportServiceDep = Annotated[
-    TransportService,
+    FakeTransportService,
     Depends(get_transport_service),
 ]
