@@ -15,11 +15,13 @@ def raise_not_found():
     )
 
 
-@router.post("/stations/sync")
-async def sync_stations():
-    raise_not_found()
+# DEPRECATED: Удалена из документации. Спринт 09-14.12.2026
+# @router.post("/stations/sync")
+# async def sync_stations():
+#     raise_not_found()
 
 
-@router.get("/stations/sync/status")
-async def get_stations_sync_status():
-    raise_not_found()
+# DEPRECATED: Удалена из документации. Спринт 09-14.12.2026
+# @router.get("/stations/sync/status")
+# async def get_stations_sync_status():
+#     raise_not_found()

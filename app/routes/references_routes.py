@@ -1,6 +1,8 @@
 import logging
 
-from fastapi import APIRouter, HTTPException, status
+from fastapi import APIRouter
+
+from app.utils.enums import CodingSystem, TransportType
 
 logger = logging.getLogger(__name__)
 
@@ -8,23 +10,19 @@ logger = logging.getLogger(__name__)
 router = APIRouter(prefix="/api/references", tags=["References"])
 
 
-def raise_not_found():
-    raise HTTPException(
-        status_code=status.HTTP_404_NOT_FOUND,
-        detail="Путь не найден.",
-    )
-
-
-@router.get("/references/transport-types")
+@router.get("/transport-types")
 async def get_transport_types():
-    raise_not_found()
+    """Возвращает список доступных типов транспорта."""
+    return [{"value": transport_type.value} for transport_type in TransportType]
 
 
-@router.get("/references/station-types")
+@router.get("/station-types")
 async def get_station_types():
-    raise_not_found()
+    """Возвращает список доступных типов станций. (Совпадает с типами транспорта)"""
+    return [{"value": transport_type.value} for transport_type in TransportType]
 
 
-@router.get("/references/systems")
+@router.get("/systems")
 async def get_coding_systems():
-    raise_not_found()
+    """Возвращает список доступных систем кодирования."""
+    return [{"value": system.value} for system in CodingSystem]
